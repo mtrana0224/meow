@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hurray! It's Your Birthday, boruto✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="1">
+  <!-- Background & Celebration Canvases -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Lanterns Layer (used dynamically on finale) -->
+  <div id="lantern-sky" aria-hidden="true"></div>
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="top-bar" role="banner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">Birthday Story</span>
+      <span class="page-counter" id="page-counter">01 / 09</span>
+    </div>
+
+    <div class="progress-dots" id="progress-dots" role="tablist" aria-label="Birthday pages">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="top-actions">
+      <button
+        type="button"
+        class="icon-pill"
+        id="music-toggle"
+        aria-pressed="true"
+        title="Toggle birthday melody"
+      >
+        <span class="icon-symbol" aria-hidden="true">♪</span>
+        <span class="icon-label">Playing</span>
+      </button>
+      <button
+        type="button"
+        class="icon-pill"
+        id="name-edit-btn"
+        title="Customize birthday name"
+      >
+        <span class="icon-symbol" aria-hidden="true">✎</span>
+        <span class="icon-label" id="header-name-label">boruto</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Progress thin bar -->
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-rail-fill" id="progress-rail-fill"></div>
+  </div>
+
+  <!-- Main 9-Page Stage -->
+  <main class="stage" id="stage" aria-live="polite">
+    <!-- ==================== PAGE 1: HURRAY IT'S YOUR BIRTHDAY ==================== -->
+    <section class="page active" id="page-1" data-page="1" data-title="Hurray!">
+      <div class="bunting" aria-hidden="true">
+        <span class="flag f1"></span><span class="flag f2"></span><span class="flag f3"></span>
+        <span class="flag f4"></span><span class="flag f5"></span><span class="flag f1"></span>
+        <span class="flag f2"></span><span class="flag f3"></span><span class="flag f4"></span>
+        <span class="flag f5"></span>
+      </div>
+
+      <div class="page-inner hero-inner">
+        <div class="floating-badge">
+          <span class="pulse-dot"></span>
+          <span>Chapter 1 · A Special Day Has Arrived</span>
+        </div>
+
+        <div class="hero-crown" aria-hidden="true">🎉</div>
+
+        <h1 class="hero-title" aria-label="Hurray! It's Your Birthday!">
+          <span class="word-hurray">Hurray!</span>
+          <span class="word-sub">
+            It's Your Birthday,
+            <span class="accent-name" data-recipient>boruto</span>!
+          </span>
+        </h1>
+
+        <p class="hero-lead">
+          Nine little pages crafted with warmth, smiles, cake, surprises, and heartfelt feelings—made just to celebrate the wonderful person you are.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="start-journey-btn">
+            <span>Open Your Surprise</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="btn btn-soft" id="hero-confetti-btn">
+            <span aria-hidden="true">✨</span>
+            <span>Shower Confetti</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BIRTHDAY WISH ==================== -->
+    <section class="page" id="page-2" data-page="2" data-title="Birthday Wish">
+      <div class="page-inner wish-inner">
+        <div class="eyebrow">Chapter 2 · From the Heart</div>
+        <h2 class="section-title">
+          A Warm Birthday Wish for <span class="accent-name" data-recipient>boruto</span>
+        </h2>
+
+        <div class="wish-showcase">
+          <div class="wish-aura" aria-hidden="true"></div>
+          <p class="wish-quote">
+            “May this new chapter greet you with mornings that feel gentle, laughter that makes your cheeks ache, dreams that unfold right on time, and people who remind you every single day how deeply valued you are.”
+          </p>
+          <div class="wish-signature">— Wishing you the happiest year ahead ✨</div>
+        </div>
+
+        <div class="wish-pillars">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🌟</div>
+            <h3>Bright Horizons</h3>
+            <p>May every small step you take this year lead you closer to something joyful, proud, and unforgettable.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">💛</div>
+            <h3>Peace &amp; Health</h3>
+            <p>May your heart stay light, your mind stay calm, and your days always carry good energy and warm sunshine.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">🎶</div>
+            <h3>Endless Laughter</h3>
+            <p>May you collect silly stories, late-night smiles, favorite songs, and memories worth replaying forever.</p>
+          </article>
+        </div>
+
+        <div class="wish-action-row">
+          <button type="button" class="btn btn-gold" id="shooting-star-btn">
+            <span aria-hidden="true">🌠</span>
+            <span>Make a Wish on a Star</span>
+          </button>
+          <span class="wish-toast" id="star-wish-toast" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: CUT A CAKE ==================== -->
+    <section class="page" id="page-3" data-page="3" data-title="Cut the Cake">
+      <div class="page-inner cake-inner">
+        <div class="eyebrow">Chapter 3 · Make a Wish First</div>
+        <h2 class="section-title">Blow the Candles &amp; Cut the Cake</h2>
+        <p class="section-subtitle" id="cake-status-text">
+          Tap the glowing candles (or use the button) to blow them out, then make the first birthday cut!
+        </p>
+
+        <div class="cake-stage" id="cake-stage">
+          <!-- Knife SVG -->
+          <div class="cake-knife" id="cake-knife" aria-hidden="true">
+            <div class="knife-handle"></div>
+            <div class="knife-guard"></div>
+            <div class="knife-blade"></div>
+          </div>
+
+          <!-- Plate -->
+          <div class="cake-plate" aria-hidden="true"></div>
+
+          <!-- Main Cake Assembly (5 real slices!) -->
+          <div class="cake-wrapper" id="cake-wrapper">
+            <!-- Candles -->
+            <div class="candles-row" id="candles-row">
+              <button type="button" class="candle lit" data-candle="0" aria-label="Blow out candle 1">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax wax-1"></span>
+              </button>
+              <button type="button" class="candle lit" data-candle="1" aria-label="Blow out candle 2">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax wax-2"></span>
+              </button>
+              <button type="button" class="candle lit" data-candle="2" aria-label="Blow out candle 3">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+                <span class="wick"></span>
+                <span class="wax wax-3"></span>
+              </button>
+            </div>
+
+            <!-- 5 Individual Cuttable Cake Pieces -->
+            <div class="cake-pieces" id="cake-pieces">
+              <div class="cake-piece" data-piece="0">
+                <div class="piece-top"></div>
+                <div class="piece-drip d0"></div>
+                <div class="piece-upper"><span class="sprinkle s1"></span></div>
+                <div class="piece-cream"></div>
+                <div class="piece-lower"></div>
+              </div>
+              <div class="cake-piece" data-piece="1">
+                <div class="piece-top"></div>
+                <div class="piece-drip d1"></div>
+                <div class="piece-upper"><span class="sprinkle s2"></span></div>
+                <div class="piece-cream"></div>
+                <div class="piece-lower"></div>
+              </div>
+              <div class="cake-piece" data-piece="2">
+                <div class="piece-top"></div>
+                <div class="piece-drip d2"></div>
+                <div class="piece-upper"><span class="sprinkle s3"></span></div>
+                <div class="piece-cream"></div>
+                <div class="piece-lower"></div>
+              </div>
+              <div class="cake-piece" data-piece="3">
+                <div class="piece-top"></div>
+                <div class="piece-drip d3"></div>
+                <div class="piece-upper"><span class="sprinkle s4"></span></div>
+                <div class="piece-cream"></div>
+                <div class="piece-lower"></div>
+              </div>
+              <div class="cake-piece" data-piece="4">
+                <div class="piece-top"><span class="piece-cherry"></span></div>
+                <div class="piece-drip d4"></div>
+                <div class="piece-upper"><span class="sprinkle s5"></span></div>
+                <div class="piece-cream"></div>
+                <div class="piece-lower"></div>
+              </div>
+              <div class="cake-banner-text" id="cake-banner-text" aria-hidden="true">Happy B'Day</div>
+            </div>
+          </div>
+
+          <!-- Small Side Plate for Cut Slice -->
+          <div class="side-plate" id="side-plate" aria-hidden="true">
+            <span class="served-count" id="served-count"></span>
+          </div>
+        </div>
+
+        <div class="cake-controls">
+          <button type="button" class="btn btn-soft" id="blow-candles-btn">
+            <span aria-hidden="true">💨</span>
+            <span>Blow Out Candles</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="cut-cake-btn">
+            <span aria-hidden="true">🔪</span>
+            <span id="cut-cake-label">Cut Slice (1 / 5)</span>
+          </button>
+          <button type="button" class="btn btn-ghost hidden" id="reset-cake-btn">
+            <span aria-hidden="true">↺</span>
+            <span>Reset Cake</span>
+          </button>
+        </div>
+
+        <div class="cake-celebration-msg" id="cake-celebration-msg" role="status"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: NOTEPAPER WISHES ==================== -->
+    <section class="page" id="page-4" data-page="4" data-title="Notepaper">
+      <div class="page-inner notepaper-inner">
+        <div class="eyebrow">Chapter 4 · Ink &amp; Paper</div>
+        <h2 class="section-title">Lines Written Just for You</h2>
+
+        <div class="notebook-wrap">
+          <div class="washi-tape tape-left" aria-hidden="true"></div>
+          <div class="washi-tape tape-right" aria-hidden="true"></div>
+
+          <div class="spiral-bindings" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
+
+          <article class="notepaper-sheet">
+            <div class="note-header">
+              <span class="note-date" id="note-date">Note 1 · Today</span>
+              <span class="note-stamp">♡ Keep Smiling</span>
+            </div>
+
+            <div class="note-body">
+              <p class="handwritten-title" id="note-heading">Dear <span data-recipient>boruto</span>,</p>
+              <div class="handwritten-lines" id="handwritten-lines" aria-live="polite">
+                <!-- Typed line-by-line by JS -->
+              </div>
+              <p class="handwritten-sign" id="note-sign">— Always cheering for you ✎</p>
+            </div>
+
+            <div class="pressed-flower" aria-hidden="true">✿</div>
+          </article>
+        </div>
+
+        <div class="notepaper-controls">
+          <button type="button" class="btn btn-soft" id="prev-note-btn">← Earlier Note</button>
+          <button type="button" class="btn btn-primary" id="replay-note-btn">
+            <span aria-hidden="true">✒</span>
+            <span>Replay Ink</span>
+          </button>
+          <button type="button" class="btn btn-soft" id="next-note-btn">Next Note →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: CUTE NARUTO WISH ==================== -->
+    <section class="page" id="page-5" data-page="5" data-title="Naruto Wish">
+      <div class="page-inner naruto-inner">
+        <div class="eyebrow naruto-eyebrow">Chapter 5 · Special Ninja Delivery</div>
+        <h2 class="section-title">
+          A Cute Ninja Wish for <span class="accent-name" data-recipient>boruto</span>!
+        </h2>
+
+        <div class="naruto-stage">
+          <!-- Character Card -->
+          <div class="naruto-portrait-wrap" id="naruto-bounce-target" title="Tap me for a ninja cheer!">
+            <div class="chakra-ring ring-outer" aria-hidden="true"></div>
+            <div class="chakra-ring ring-inner" aria-hidden="true"></div>
+            <img
+              src="assets/naruto-wish.jpg"
+              alt="Cute chibi Naruto-style ninja holding a birthday cupcake with a glowing candle"
+              class="naruto-img"
+            />
+            <span class="naruto-spark s-a" aria-hidden="true">✦</span>
+            <span class="naruto-spark s-b" aria-hidden="true">🍥</span>
+            <span class="naruto-spark s-c" aria-hidden="true">★</span>
+          </div>
+
+          <!-- Speech Bubble & Interactive Controls -->
+          <div class="naruto-bubble-col">
+            <div class="speech-bubble" id="naruto-speech-bubble">
+              <div class="speech-tag">
+                <span>Dattebayo!</span>
+                <span class="speech-index" id="naruto-wish-index">1 / 5</span>
+              </div>
+              <p class="speech-text" id="naruto-wish-text">
+                “Happy Birthday, boruto! Believe it! No matter how big your dream is, never ever give up on it—and today, extra ramen and cake are officially mandatory!”
+              </p>
+            </div>
+
+            <div class="naruto-controls">
+              <button type="button" class="btn btn-naruto" id="next-naruto-btn">
+                <span aria-hidden="true">🍥</span>
+                <span>Another Wish, Dattebayo!</span>
+              </button>
+              <button type="button" class="btn btn-soft" id="naruto-cheer-btn">
+                <span aria-hidden="true">⚡</span>
+                <span>Chakra Sparkle!</span>
+              </button>
+            </div>
+
+            <div class="naruto-love-note">
+              <span class="love-heart" aria-hidden="true">💛</span>
+              <span>Thank you for living with me</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: POP THE BALLOONS ==================== -->
+    <section class="page" id="page-6" data-page="6" data-title="Balloons">
+      <div class="page-inner balloon-inner">
+        <div class="eyebrow">Chapter 6 · Tap to Boom!</div>
+        <h2 class="section-title">Pop Every Balloon for a Hidden Note</h2>
+        <p class="section-subtitle">
+          Click or tap the floating balloons to pop them! Each one reveals a sweet little birthday message just for you.
+        </p>
+
+        <div class="balloon-hud">
+          <div class="balloon-score">
+            Popped: <strong id="popped-count">0</strong> / <strong id="total-balloons">8</strong>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="reset-balloons-btn">
+            <span aria-hidden="true">🎈</span>
+            <span>Inflate Again</span>
+          </button>
+        </div>
+
+        <div class="balloon-sky" id="balloon-sky" aria-label="Interactive floating balloons">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Floating Pop Note Toast -->
+        <div class="pop-note-banner" id="pop-note-banner" role="status" aria-live="polite">
+          Tap any balloon above to unlock your first note! ✨
+        </div>
+
+        <!-- Collected Notes Board -->
+        <div class="collected-notes" id="collected-notes">
+          <!-- Appears as balloons pop -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: IMAGES & DESCRIPTIONS GALLERY ==================== -->
+    <section class="page" id="page-7" data-page="7" data-title="Memories">
+      <div class="page-inner gallery-inner">
+        <div class="eyebrow">Chapter 7 · Framed Moments</div>
+        <h2 class="section-title">Little Snapshots &amp; Stories</h2>
+        <p class="section-subtitle">
+          Tap any photo to view it up close and read its story!
+        </p>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="polaroid" data-memory="0">
+            <div class="polaroid-img-wrap">
+              <img src="assets/b1.jpg" alt="Glowing golden birthday sparklers under fairy lights" loading="lazy" />
+              <div class="polaroid-overlay">
+                <button type="button" class="mini-btn view-memory-btn">View</button>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Moment 01 · Golden Glow</span>
+              <h3>The Spark You Bring</h3>
+              <p>Some people light up a room just by walking in—your warmth turns ordinary evenings into celebrations worth remembering.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid" data-memory="1">
+            <div class="polaroid-img-wrap">
+              <img src="assets/b2.png" alt="Cozy sunlit cafe table with coffee and strawberry birthday cake" loading="lazy" />
+              <div class="polaroid-overlay">
+                <button type="button" class="mini-btn view-memory-btn">View</button>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Moment 02 · Warm Hours</span>
+              <h3>Unplanned Laughter</h3>
+              <p>Here is to slow sunlit conversations, sweet cake slices, random jokes, and comfortable silences that always feel like home.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid" data-memory="2">
+            <div class="polaroid-img-wrap">
+              <img src="assets/b3.png" alt="Golden sky lanterns floating upward beneath a starry pastel sky" loading="lazy" />
+              <div class="polaroid-overlay">
+                <button type="button" class="mini-btn view-memory-btn">View</button>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Moment 03 · Big Dreams</span>
+              <h3>Lanterns for Tomorrow</h3>
+              <p>Every wish you hold quietly in your heart deserves room to rise high, glow gently, and come true in the loveliest way.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid" data-memory="3">
+            <div class="polaroid-img-wrap">
+              <img src="assets/b4.png" alt="Cozy amber-lit evening ramen bar with birthday bunting flags" loading="lazy" />
+              <div class="polaroid-overlay">
+                <button type="button" class="mini-btn view-memory-btn">View</button>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Moment 04 · Good Vibes</span>
+              <h3>Late-Night Comfort</h3>
+              <p>Just like a warm bowl of ramen after a long day, having you around makes life feel softer, funnier, and infinitely brighter.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid" data-memory="4">
+            <div class="polaroid-img-wrap">
+              <img src="assets/b5.webp" alt="Golden-peach sunset coastal boardwalk glowing with fairy lights" loading="lazy" />
+              <div class="polaroid-overlay">
+                <button type="button" class="mini-btn view-memory-btn">View</button>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Moment 05 · Little Adventures</span>
+              <h3>Chasing Sunsets</h3>
+              <p>Whether it’s a spontaneous walk, a new place, or simply talking under open skies, every moment feels brighter beside you.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid" data-memory="5">
+            <div class="polaroid-img-wrap">
+              <img src="assets/b6.webp" alt="Evening garden birthday patio with fairy lights, cupcakes, and wrapped gifts" loading="lazy" />
+              <div class="polaroid-overlay">
+                <button type="button" class="mini-btn view-memory-btn">View</button>
+              </div>
+            </div>
+            <figcaption>
+              <span class="memory-tag">Moment 06 · What’s Next</span>
+              <h3>Endless Celebration</h3>
+              <p>May this new year bring you bold chapters, sweet surprises, and a hundred more reasons to look back and smile.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: THANK-YOU LETTER ==================== -->
+    <section class="page" id="page-8" data-page="8" data-title="Thank You">
+      <div class="page-inner letter-inner">
+        <div class="eyebrow">Chapter 8 · Sincere Gratitude</div>
+        <h2 class="section-title">A Letter of Thanks &amp; Feelings</h2>
+        <p class="section-subtitle" id="letter-hint">
+          Click the wax seal to open the envelope and read what’s inside.
+        </p>
+
+        <div class="envelope-scene" id="envelope-scene">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+
+            <article class="letter-paper" id="letter-paper">
+              <div class="letter-top-ornament" aria-hidden="true">✦ · ♡ · ✦</div>
+              <p class="letter-salutation">My dearest <span data-recipient>boruto</span>,</p>
+
+              <p>
+                Thank you—truly, deeply—for simply being you. In a world that rushes past so many little moments, your kindness, honesty, and genuine warmth always stand out like a quiet ray of sunlight.
+              </p>
+              <p>
+                Thank you for every laugh we’ve shared, every small check-in that made a tough day easier, and every memory that still brings a smile without even trying. You have a rare way of making people feel heard, lighter, and safe just by being around.
+              </p>
+              <p>
+                On your birthday, I don’t just want to celebrate the day you were born—I want to thank you for all the goodness you carry into the lives around you. Please never doubt your worth or dim your bright heart. You mean more than words on a page could ever fully hold.
+              </p>
+              <p class="letter-closing">
+                With endless gratitude, warmth, and the biggest birthday hug,<br />
+                <span class="letter-sig">Always thankful for you 💛</span><br>
+                <span class="letter-sig">your best friend :- mohit rana</span>
+              </p>
+            </article>
+
+            <div class="envelope-front" aria-hidden="true"></div>
+            <div class="envelope-flap" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              class="wax-seal"
+              id="wax-seal-btn"
+              aria-label="Open thank-you letter"
+            >
+              <span>♡</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="letter-controls">
+          <button type="button" class="btn btn-primary" id="toggle-letter-btn">
+            <span aria-hidden="true">💌</span>
+            <span>Open the Letter</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: CELEBRATE WITH ME ==================== -->
+    <section class="page" id="page-9" data-page="9" data-title="Celebrate!">
+      <div class="page-inner finale-inner">
+        <div class="eyebrow finale-eyebrow">Chapter 9 · The Grand Finale</div>
+        <h2 class="finale-title">
+          Come Celebrate With Me, <span class="accent-gold" data-recipient>boruto</span>!
+        </h2>
+        <p class="finale-subtitle">
+          Raise a virtual toast, fire the confetti cannons, and release a wish lantern into the night sky to kick off your brightest year yet!
+        </p>
+
+        <div class="finale-actions">
+          <button type="button" class="btn btn-gold btn-lg" id="launch-fireworks-btn">
+            <span aria-hidden="true">🎆</span>
+            <span>Launch Fireworks</span>
+          </button>
+          <button type="button" class="btn btn-soft btn-lg" id="finale-confetti-btn">
+            <span aria-hidden="true">🎊</span>
+            <span>Confetti Cannon</span>
+          </button>
+        </div>
+
+        <!-- Release a Sky Lantern Wish -->
+        <div class="lantern-card">
+          <label for="lantern-wish-input" class="lantern-label">
+            Write a birthday wish for this year &amp; release it as a glowing lantern ✨
+          </label>
+          <form id="lantern-form" class="lantern-form">
+            <input
+              type="text"
+              id="lantern-wish-input"
+              maxlength="90"
+              placeholder="e.g., More adventures, peace, and endless smiles..."
+              autocomplete="off"
+            />
+       <p class="finale-credit">Happy Birthday once again, <span data-recipient>boruto</span>! Here’s to you ✨</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Persistent Prev / Next Navigation -->
+  <nav class="bottom-nav" aria-label="Page navigation">
+    <button type="button" class="nav-btn" id="prev-page-btn" disabled>
+      <span aria-hidden="true">←</span>
+      <span>Previous</span>
+    </button>
+
+    <div class="nav-caption" id="nav-caption">
+      <strong>Hurray!</strong> · Page 1 of 9
+    </div>
+
+    <button type="button" class="nav-btn nav-btn-next" id="next-page-btn">
+      <span>Next Page</span>
+      <span aria-hidden="true">→</span>
+    </button>
+  </nav>
+
+  <!-- Lightbox Modal for Gallery (Page 7) -->
+  <div class="modal" id="memory-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="memory-modal-backdrop"></div>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="memory-modal-close" aria-label="Close preview">×</button>
+      <img id="modal-img" src="" alt="" />
+      <div class="modal-body">
+        <span class="memory-tag" id="modal-tag"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Name Customizer Modal -->
+  <div class="modal" id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title" hidden>
+    <div class="modal-backdrop" id="name-modal-backdrop"></div>
+    <div class="modal-card modal-compact">
+      <button type="button" class="modal-close" id="name-modal-close" aria-label="Close name editor">×</button>
+      <h3 id="name-modal-title">Personalize Birthday Name</h3>
+      <p class="modal-hint">Change the name shown across all 9 pages.</p>
+      <form id="name-form" class="name-form">
+        <input type="text" id="name-input" maxlength="24" placeholder="Enter name..." required />
+        <button type="submit" class="btn btn-primary">Save Name</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
